@@ -1,6 +1,5 @@
 User-agent: *
-Disallow: /
-Allow: /pixel-francophone/
+Allow: /
 
 Sitemap: https://pixelfrancophone.github.io/pixel-francophone/sitemap.xml
 Sitemap: https://pixelfrancophone.github.io/pixel-francophone/sitemap.txt
