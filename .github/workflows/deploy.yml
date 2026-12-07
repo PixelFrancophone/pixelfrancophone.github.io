@@ -1,0 +1,40 @@
+name: Deploy PIXEL FRANCOPHONE root host
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: root-pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Prepare root verification files
+        run: |
+          mkdir -p _site
+          cp index.html robots.txt f1c021a23eb74c259e971883205baab8.txt _site/
+          test -s _site/f1c021a23eb74c259e971883205baab8.txt
+          test "$(cat _site/f1c021a23eb74c259e971883205baab8.txt)" = "f1c021a23eb74c259e971883205baab8"
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
